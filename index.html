@@ -1,187 +1,145 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#0b3d4a">
-  <meta name="description" content="Professional portfolio of Shamin Kumar T. S. — Computer Programmer, ERP and Neo4j Graph Database Specialist.">
-  <title>Shamin Kumar T. S. | Professional Portfolio</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <style>
-    :root{--navy:#073b46;--teal:#086477;--teal2:#168092;--ink:#172b35;--muted:#667987;--bg:#f2f7f9;--line:#dce7eb;--white:#fff;--pale:#edf5f7}
-    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,Arial,sans-serif;line-height:1.65}
-    a{color:inherit}button{font:inherit;cursor:pointer}.wrap{width:min(1100px,calc(100% - 32px));margin:auto}
-    .topbar{position:sticky;top:0;z-index:10;background:#ffffffed;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-    .nav{min-height:66px;display:flex;align-items:center;justify-content:space-between;gap:14px}.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;color:var(--navy)}
-    .monogram{width:40px;height:40px;border-radius:12px;background:var(--navy);color:#fff;display:grid;place-items:center}
-    .navlinks{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:#526570}.navlinks a{text-decoration:none}.navlinks a:hover{color:var(--teal)}
-    .actions{display:flex;gap:8px}.btn{border:1px solid var(--line);background:#fff;color:var(--navy);border-radius:10px;padding:9px 13px;font-weight:700;font-size:13px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:7px}
-    .btn.primary{background:var(--teal);border-color:var(--teal);color:#fff}.btn:hover{filter:brightness(.96)}
-    main{padding:28px 0 48px}.hero{background:linear-gradient(130deg,#073b46,#0c6070);border-radius:24px;color:#fff;padding:34px;box-shadow:0 14px 35px #073b4620}
-    .hero-inner{display:flex;align-items:center;gap:28px}.photo-wrap{flex:none;text-align:center}.photo{width:150px;height:150px;border-radius:50%;object-fit:cover;border:5px solid #ffffff55;background:#dce9ed}
-    .photo-upload{display:block;margin-top:10px;color:#e8f6f8;font-size:12px;cursor:pointer}.photo-upload input{display:none}
-    .availability{display:inline-flex;align-items:center;gap:8px;background:#ffffff18;border:1px solid #ffffff30;border-radius:30px;padding:5px 12px;font-size:12px;color:#d7f5f4}
-    .dot{width:8px;height:8px;background:#4de0a4;border-radius:50%}.hero h1{font-size:clamp(27px,4vw,42px);line-height:1.15;margin:13px 0 8px;letter-spacing:-1px}
-    .subtitle{color:#d8edf0;font-weight:600;margin:0 0 18px}.contact-chips{display:flex;gap:9px;flex-wrap:wrap}.chip{background:#ffffff17;border:1px solid #ffffff27;border-radius:10px;padding:8px 11px;font-size:13px;color:#f2fbfc}
-    .chip a{text-decoration:none}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin:18px 0 28px}
-    .stat,.panel{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 4px 16px #153b4710}
-    .stat{padding:18px;display:flex;gap:13px;align-items:center}.stat-icon{width:42px;height:42px;display:grid;place-items:center;background:var(--pale);border-radius:12px;font-size:21px}
-    .stat strong{display:block;color:var(--navy);font-size:21px;line-height:1.3}.stat span{font-size:12px;color:var(--muted)}
-    .panel{padding:27px;margin:18px 0}.section-title{display:flex;align-items:center;gap:12px;margin:0 0 20px;color:var(--navy);font-size:23px;line-height:1.3}
-    .section-icon{width:42px;height:42px;border-radius:12px;background:var(--navy);color:white;display:grid;place-items:center;font-size:20px;flex:none}
-    p{margin:0 0 12px}.summary{color:#4c626e}.muted{color:var(--muted)}
-    .timeline{border-left:2px solid var(--line);margin-left:9px;padding-left:24px}.role{position:relative;background:var(--pale);border:1px solid var(--line);border-radius:14px;padding:19px;margin:0 0 16px}
-    .role:before{content:"";position:absolute;width:13px;height:13px;border-radius:50%;background:var(--teal2);left:-32px;top:24px;border:4px solid #fff}
-    .role h3,.item h3{margin:0 0 4px;color:var(--navy);font-size:17px}.role .org{font-weight:700;color:var(--teal)}.role .meta{font-size:12px;color:var(--muted)}
-    .taglist{display:flex;gap:8px;flex-wrap:wrap}.tag{display:inline-block;padding:7px 12px;border:1px solid var(--line);background:#fff;border-radius:10px;color:#28515d;font-weight:600;font-size:13px}
-    .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.item{background:var(--pale);border:1px solid var(--line);border-radius:15px;padding:19px}
-    .item p{color:var(--muted);margin:4px 0 0}.item strong{color:var(--teal)}
-    .edu-year{float:right;background:var(--navy);color:#fff;padding:3px 12px;border-radius:9px;font-weight:700;font-size:13px}
-    .details{display:grid;grid-template-columns:190px 1fr;gap:0}.detail-row{display:contents}.detail-row>*{padding:13px 0;border-bottom:1px solid #e7eef1}.detail-label{color:var(--muted);font-weight:700}.detail-value{color:#243943}
-    .contact-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}.footer{text-align:center;color:var(--muted);padding:25px 10px;border-top:1px solid var(--line);font-size:13px}
-    .backtop{display:inline-block;margin-top:12px;color:var(--teal);font-weight:700;text-decoration:none}
-    @media(max-width:800px){.navlinks{display:none}.hero-inner{align-items:center}.stats{grid-template-columns:repeat(2,1fr)}}
-    @media(max-width:560px){.wrap{width:min(100% - 22px,1100px)}.nav{min-height:58px}.brand small{display:none}.actions .btn{padding:8px 9px;font-size:11px}.hero{padding:23px 18px}.hero-inner{flex-direction:column;text-align:center;gap:16px}.photo{width:126px;height:126px}.contact-chips{justify-content:center}.chip{font-size:12px}.stats{gap:9px}.stat{padding:12px;gap:9px}.stat strong{font-size:18px}.stat span{font-size:11px}.panel{padding:19px 15px}.section-title{font-size:20px}.grid2{grid-template-columns:1fr}.details{grid-template-columns:1fr}.detail-row{display:block;padding:10px 0;border-bottom:1px solid #e7eef1}.detail-row>*{display:block;padding:0;border:0}.detail-value{margin-top:3px}.contact-actions .btn{flex:1}}
-    @media print{body{background:#fff;font-size:10.5pt}.topbar,.no-print,.photo-upload{display:none!important}.wrap{width:100%}main{padding:0}.hero{border-radius:0;box-shadow:none;print-color-adjust:exact;-webkit-print-color-adjust:exact}.panel,.stat{box-shadow:none;break-inside:avoid}.panel{margin:12px 0;padding:18px}.stats{gap:8px}.footer{padding:12px}}
-  </style>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b3d4a">
+<meta name="description" content="Professional portfolio of Shamin Kumar T. S. — Computer Programmer, ERP and Neo4j Graph Database Specialist.">
+<title>Shamin Kumar T. S. | Professional Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#073b46;--teal:#086477;--teal2:#168092;--ink:#172b35;--muted:#667987;--bg:#f2f7f9;--line:#dce7eb;--white:#fff;--pale:#edf5f7}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,Arial,sans-serif;line-height:1.65}
+a{color:inherit}button{font:inherit;cursor:pointer}.wrap{width:min(1100px,calc(100% - 32px));margin:auto}
+.topbar{position:sticky;top:0;z-index:10;background:#ffffffed;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{min-height:66px;display:flex;align-items:center;justify-content:space-between;gap:14px}.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;color:var(--navy)}
+.monogram{width:40px;height:40px;border-radius:12px;background:var(--navy);color:#fff;display:grid;place-items:center}
+.navlinks{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:#526570}.navlinks a{text-decoration:none}.navlinks a:hover{color:var(--teal)}
+.actions{display:flex;gap:8px}.btn{border:1px solid var(--line);background:#fff;color:var(--navy);border-radius:10px;padding:9px 13px;font-weight:700;font-size:13px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:7px}
+.btn.primary{background:var(--teal);border-color:var(--teal);color:#fff}.btn:hover{filter:brightness(.96)}
+main{padding:28px 0 48px}.hero{background:linear-gradient(130deg,#073b46,#0c6070);border-radius:24px;color:#fff;padding:34px;box-shadow:0 14px 35px #073b4620}
+.hero-inner{display:flex;align-items:center;gap:28px}.photo-wrap{flex:none;text-align:center}.photo{width:150px;height:150px;border-radius:50%;object-fit:cover;border:5px solid #ffffff55;background:#dce9ed}
+.availability{display:inline-flex;align-items:center;gap:8px;background:#ffffff18;border:1px solid #ffffff30;border-radius:30px;padding:5px 12px;font-size:12px;color:#d7f5f4}
+.dot{width:8px;height:8px;background:#4de0a4;border-radius:50%}.hero h1{font-size:clamp(27px,4vw,42px);line-height:1.15;margin:13px 0 8px;letter-spacing:-1px}
+.subtitle{color:#d8edf0;font-weight:600;margin:0 0 18px}.contact-chips{display:flex;gap:9px;flex-wrap:wrap}.chip{background:#ffffff17;border:1px solid #ffffff27;border-radius:10px;padding:8px 11px;font-size:13px;color:#f2fbfc}.chip a{text-decoration:none}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin:18px 0 28px}.stat,.panel{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 4px 16px #153b4710}
+.stat{padding:18px;display:flex;gap:13px;align-items:center}.stat-icon{width:42px;height:42px;display:grid;place-items:center;background:var(--pale);border-radius:12px;font-size:21px}
+.stat strong{display:block;color:var(--navy);font-size:21px;line-height:1.3}.stat span{font-size:12px;color:var(--muted)}
+.panel{padding:27px;margin:18px 0}.section-title{display:flex;align-items:center;gap:12px;margin:0 0 20px;color:var(--navy);font-size:23px;line-height:1.3}
+.section-icon{width:42px;height:42px;border-radius:12px;background:var(--navy);color:white;display:grid;place-items:center;font-size:20px;flex:none}
+p{margin:0 0 12px}.summary{color:#4c626e}.muted{color:var(--muted)}
+.timeline{border-left:2px solid var(--line);margin-left:9px;padding-left:24px}.role{position:relative;background:var(--pale);border:1px solid var(--line);border-radius:14px;padding:19px;margin:0 0 18px}.role:last-child{margin-bottom:0}
+.role:before{content:"";position:absolute;width:13px;height:13px;border-radius:50%;background:var(--teal2);left:-32px;top:24px;border:4px solid #fff}
+.role h3,.item h3{margin:0 0 5px;color:var(--navy);font-size:17px}.role .org{font-weight:700;color:var(--teal);line-height:1.45}.role .meta{font-size:12px;color:var(--muted);margin-top:2px}
+.role-period{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;border-radius:9px;padding:5px 9px;color:#526570;font-size:11px;font-weight:600;margin-top:10px}
+.role ul{margin:13px 0 0;padding-left:19px;color:#465b66}.role li{padding-left:2px;margin:0 0 8px;font-size:13px;line-height:1.55}.role li:last-child{margin-bottom:0}.role li::marker{color:var(--teal2)}
+.taglist{display:flex;gap:8px;flex-wrap:wrap}.tag{display:inline-block;padding:7px 12px;border:1px solid var(--line);background:#fff;border-radius:10px;color:#28515d;font-weight:600;font-size:13px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.item{background:var(--pale);border:1px solid var(--line);border-radius:15px;padding:19px}
+.item p{color:var(--muted);margin:4px 0 0}.item strong{color:var(--teal)}.edu-year{float:right;background:var(--navy);color:#fff;padding:3px 12px;border-radius:9px;font-weight:700;font-size:13px}
+.details{display:grid;grid-template-columns:190px 1fr;gap:0}.detail-row{display:contents}.detail-row>*{padding:13px 0;border-bottom:1px solid #e7eef1}.detail-label{color:var(--muted);font-weight:700}.detail-value{color:#243943}
+.contact-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}.footer{text-align:center;color:var(--muted);padding:25px 10px;border-top:1px solid var(--line);font-size:13px}.backtop{display:inline-block;margin-top:12px;color:var(--teal);font-weight:700;text-decoration:none}
+@media(max-width:800px){.navlinks{display:none}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.wrap{width:min(100% - 22px,1100px)}.nav{min-height:58px}.brand small{display:none}.actions .btn{padding:8px 9px;font-size:11px}.hero{padding:23px 18px}.hero-inner{flex-direction:column;text-align:center;gap:16px}.photo{width:126px;height:126px}.contact-chips{justify-content:center}.chip{font-size:12px}.stats{gap:9px}.stat{padding:12px;gap:9px}.stat strong{font-size:18px}.stat span{font-size:11px}.panel{padding:19px 15px}.section-title{font-size:20px}.grid2{grid-template-columns:1fr}.details{grid-template-columns:1fr}.detail-row{display:block;padding:10px 0;border-bottom:1px solid #e7eef1}.detail-row>*{display:block;padding:0;border:0}.detail-value{margin-top:3px}.contact-actions .btn{flex:1}.timeline{margin-left:7px;padding-left:19px}.role{padding:15px}.role:before{left:-27px}.role li{font-size:12.5px}}
+@media print{body{background:#fff;font-size:10.5pt}.topbar,.no-print{display:none!important}.wrap{width:100%}main{padding:0}.hero{border-radius:0;box-shadow:none;print-color-adjust:exact;-webkit-print-color-adjust:exact}.panel,.stat{box-shadow:none;break-inside:avoid}.panel{margin:12px 0;padding:18px}.stats{gap:8px}.footer{padding:12px}.role{break-inside:avoid}}
+</style>
 </head>
 <body>
 <header class="topbar no-print"><div class="wrap nav">
-  <a class="brand" href="#top"><span class="monogram">SK</span><span>SHAMIN KUMAR T. S.<br><small style="font-weight:500;color:#71818b">Professional Portfolio</small></span></a>
-  <nav class="navlinks"><a href="#summary">Summary</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#certifications">Certifications</a><a href="#education">Education</a><a href="#contact">Contact</a></nav>
-  <div class="actions"><button class="btn" onclick="downloadVCard()">Save vCard</button><button class="btn primary" onclick="window.print()">Print / PDF</button></div>
+<a class="brand" href="#top"><span class="monogram">SK</span><span>SHAMIN KUMAR T. S.<br><small style="font-weight:500;color:#71818b">Professional Portfolio</small></span></a>
+<nav class="navlinks"><a href="#summary">Summary</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#certifications">Certifications</a><a href="#education">Education</a><a href="#contact">Contact</a></nav>
+<div class="actions"><button class="btn" onclick="downloadVCard()">Save vCard</button><button class="btn primary" onclick="window.print()">Print / PDF</button></div>
 </div></header>
 <main id="top" class="wrap">
-  <section class="hero">
-    <div class="hero-inner">
-      <div class="photo-wrap">
-        <img class="photo" id="profilePhoto" src="Shamin.jpg" alt="Shamin Kumar T. S." onerror="this.src='https://placehold.co/300x300/073b46/ffffff?text=Shamin+Kumar'">
-       <!--<label class="photo-upload no-print">📷 Change Photo <input type="file" accept="image/*" onchange="previewPhoto(event)"></label>-->
-      </div>
-      <div style="flex:1">
-        <span class="availability"><span class="dot"></span> Available for Senior IT, ERP &amp; Database Leadership Roles</span>
-        <h1>SHAMIN KUMAR T. S.</h1>
-        <p class="subtitle">B.Tech (CSE) &nbsp;|&nbsp; Computer Programmer &nbsp;|&nbsp; ERP &amp; Neo4j Graph Database Specialist<br>15+ Years Experience</p>
-        <div class="contact-chips">
-          <span class="chip">📍 Methala P.O., Kodungallur, Thrissur – 680669</span>
-          <span class="chip">☎ <a href="tel:+919746465538">+91 9746465538</a></span>
-          <span class="chip">✉ <a href="mailto:shaminkumar@gmail.com">shaminkumar@gmail.com</a></span>
-        </div>
-      </div>
-    </div>
-  </section>
+<section class="hero"><div class="hero-inner">
+<div class="photo-wrap"><img class="photo" id="profilePhoto" src="Shamin.jpg" alt="Shamin Kumar T. S." onerror="this.src='https://placehold.co/300x300/073b46/ffffff?text=Shamin+Kumar'"></div>
+<div style="flex:1"><span class="availability"><span class="dot"></span> Available for Senior IT, ERP &amp; Database Leadership Roles</span>
+<h1>SHAMIN KUMAR T. S.</h1><p class="subtitle">B.Tech (CSE) &nbsp;|&nbsp; Computer Programmer &nbsp;|&nbsp; ERP &amp; Neo4j Graph Database Specialist<br>15+ Years Experience</p>
+<div class="contact-chips"><span class="chip">📍 Methala P.O., Kodungallur, Thrissur – 680669</span><span class="chip">☎ <a href="tel:+919746465538">+91 9746465538</a></span><span class="chip">✉ <a href="mailto:shaminkumar@gmail.com">shaminkumar@gmail.com</a></span></div>
+</div></div></section>
+<section class="stats" aria-label="Career highlights">
+<div class="stat"><div class="stat-icon">💼</div><div><strong>15+ Years</strong><span>IT &amp; Enterprise Programming Experience</span></div></div>
+<div class="stat"><div class="stat-icon">🌐</div><div><strong>35+ Branches</strong><span>Multi-Branch ERP &amp; Inventory Managed</span></div></div>
+<div class="stat"><div class="stat-icon">🏅</div><div><strong>90.8% Score</strong><span>Neo4j Certified Graph Professional</span></div></div>
+<div class="stat"><div class="stat-icon">🏛️</div><div><strong>14 Blocks</strong><span>E-Governance Coordination (ATMA EKM)</span></div></div>
+</section>
+<section class="panel" id="summary"><h2 class="section-title"><span class="section-icon">✓</span>Professional Summary</h2>
+<p class="summary">Dedicated and results-oriented <strong>B.Tech Computer Science &amp; Engineering</strong> graduate with <strong>over 15 years of proven expertise</strong> spanning enterprise software programming, multi-branch ERP/inventory automation, database architecture, and government e-Governance portals. Experienced in administering mission-critical public finance platforms (<strong>PFMS, SNA-SPARSH, BIMS 2.0, e-Office</strong>), agricultural monitoring systems (<strong>ERMS, AgriStack, mKisan</strong>), and high-volume FMCG distribution networks across 35+ branches. Certified <strong>Neo4j Graph Database Professional</strong> and <strong>IDS Green Belt</strong> practitioner committed to operational reliability, process efficiency, and data integrity.</p></section>
 
-  <section class="stats" aria-label="Career highlights">
-    <div class="stat"><div class="stat-icon">💼</div><div><strong>15+ Years</strong><span>IT &amp; Enterprise Programming Experience</span></div></div>
-    <div class="stat"><div class="stat-icon">🌐</div><div><strong>35+ Branches</strong><span>Multi-Branch ERP &amp; Inventory Managed</span></div></div>
-    <div class="stat"><div class="stat-icon">🏅</div><div><strong>90.8% Score</strong><span>Neo4j Certified Graph Professional</span></div></div>
-    <div class="stat"><div class="stat-icon">🏛️</div><div><strong>14 Blocks</strong><span>E-Governance Coordination (ATMA EKM)</span></div></div>
-  </section>
+<section class="panel" id="experience"><h2 class="section-title"><span class="section-icon">▤</span>Professional Experience</h2>
+<p class="muted">15+ Years across Government E-Governance &amp; Corporate Enterprise IT</p>
+<div class="timeline" style="margin-top:18px">
+<article class="role">
+<h3>Computer Programmer <span class="tag" style="font-size:11px;padding:3px 8px">Current Role</span></h3>
+<div class="org">Agricultural Technology Management Agency (ATMA) — Department of Agriculture, Government of Kerala</div>
+<div class="meta">Civil Station, Kakkanad, Ernakulam</div>
+<div class="role-period">▣ &nbsp; June 2024 – Present</div>
+<ul>
+<li>Leading district-level IT coordination and digital operations across <strong>14 Blocks in Ernakulam District</strong> under the <em>Krishonnathi Yojana (SMAE-ATMA)</em> scheme.</li>
+<li>Administering financial disbursements, budget tracking, and Direct Benefit Transfer (DBT) workflows through <strong>PFMS, SNA-SPARSH, and BIMS 2.0</strong>.</li>
+<li>Managing state and national agricultural portals including <strong>ERMS (Extension Reforms Monitoring System), AgriStack, mKisan, and e-Office</strong>.</li>
+<li>Compiling, validating, and submitting district-wide monthly progress reports and technical documentation for Block Technology Teams (BTTs).</li>
+</ul></article>
+<article class="role">
+<h3>IT Officer cum Career Guidance Assistant</h3>
+<div class="org">Career Development Centre (CDC) &amp; Town Employment Exchange — Government of Kerala</div>
+<div class="meta">Tripunithura, Ernakulam</div>
+<div class="role-period">▣ &nbsp; September 2022 – September 2023 (1 Year)</div>
+<ul>
+<li>Managed end-to-end IT infrastructure, hardware/network maintenance, and database operations for the Career Development Centre.</li>
+<li>Administered employment and career guidance portal operations, candidate registrations, and digital counseling support.</li>
+<li>Conducted digital literacy and IT-enabled employability orientation workshops for students and job seekers.</li>
+</ul></article>
+<article class="role">
+<h3>Programmer <span class="tag" style="font-size:11px;padding:3px 8px">12 Years 19 Days</span></h3>
+<div class="org">Sabari Distribution Private Limited</div>
+<div class="meta">Alupuram, Kalamassery, Ernakulam</div>
+<div class="role-period">▣ &nbsp; October 2009 – October 2021</div>
+<ul>
+<li>Designed, developed, maintained, and optimized in-house enterprise ERP software supporting large-scale FMCG distribution across <strong>Kerala and Tamil Nadu</strong>.</li>
+<li>Automated inventory tracking, billing workflows, sales analytics, and real-time data synchronization across <strong>35+ regional branches</strong>.</li>
+<li>Performed database tuning, application debugging, and custom MIS report generation for executive decision-making.</li>
+<li>Honored with the <strong>Long Service Award (December 2019)</strong> for over a decade of dedicated technical ownership and reliability.</li>
+</ul></article>
+</div></section>
 
-  <section class="panel" id="summary">
-    <h2 class="section-title"><span class="section-icon">✓</span>Professional Summary</h2>
-    <p class="summary">Dedicated and results-oriented <strong>B.Tech Computer Science &amp; Engineering</strong> graduate with <strong>over 15 years of proven expertise</strong> spanning enterprise software programming, multi-branch ERP/inventory automation, database architecture, and government e-Governance portals. Experienced in administering mission-critical public finance platforms (<strong>PFMS, SNA-SPARSH, BIMS 2.0, e-Office</strong>), agricultural monitoring systems (<strong>ERMS, AgriStack, mKisan</strong>), and high-volume FMCG distribution networks across 35+ branches. Certified <strong>Neo4j Graph Database Professional</strong> and <strong>IDS Green Belt</strong> practitioner committed to operational reliability, process efficiency, and data integrity.</p>
-  </section>
+<section class="panel" id="skills"><h2 class="section-title"><span class="section-icon">⌘</span>Technical Skills &amp; Expertise</h2><div class="grid2">
+<article class="item"><h3>ERP &amp; Enterprise Systems</h3><p>Multi-branch ERP, inventory automation, enterprise programming and operational support.</p></article>
+<article class="item"><h3>Database &amp; Data Systems</h3><p>Database architecture and Neo4j Graph Database specialization.</p></article>
+<article class="item"><h3>Government E-Governance</h3><p>Public finance platforms, agriculture portals, government workflows and MIS reporting.</p></article>
+<article class="item"><h3>Process &amp; Quality</h3><p>IDS Capability Belt Methodology — Green Belt and White Belt certification.</p></article>
+</div></section>
 
-  <section class="panel" id="experience">
-    <h2 class="section-title"><span class="section-icon">▤</span>Professional Experience</h2>
-    <p class="muted">15+ Years across Government E-Governance &amp; Corporate Enterprise IT</p>
-    <div class="timeline" style="margin-top:18px">
-      <article class="role">
-        <h3>Computer Programmer <span class="tag" style="font-size:11px">Current Role</span></h3>
-        <div class="org">Agricultural Technology Management Agency (ATMA) — Department of Agriculture, Government of Kerala</div>
-        <div class="meta">Civil Station, Kakkanad, Ernakulam</div>
-        <p style="margin-top:10px">District-wide government portal operations, fund flow and MIS reporting, and e-Governance coordination across 14 blocks.</p>
-      </article>
-      <article class="role">
-        <h3>Corporate ERP &amp; Enterprise IT Experience</h3>
-        <div class="org">Multi-branch ERP / Inventory Operations</div>
-        <p style="margin-top:8px">Enterprise programming, ERP and inventory automation, database administration and operational support across networks of 35+ branches.</p>
-        <!--<p class="meta" style="margin-top:8px">The original submitted HTML excerpt did not include the employer names, role dates or detailed descriptions for the earlier corporate positions; these have therefore not been guessed.</p>-->
-      </article>
-    </div>
-  </section>
+<section class="panel"><h2 class="section-title"><span class="section-icon">◎</span>E-Governance &amp; Finance</h2>
+<div class="taglist"><span class="tag">PFMS</span><span class="tag">SNA-SPARSH</span><span class="tag">BIMS 2.0</span><span class="tag">e-Office</span><span class="tag">ERMS Portal</span><span class="tag">AgriStack</span><span class="tag">mKisan</span><span class="tag">DBT Workflows</span></div>
+<p class="muted" style="margin-top:18px;padding-top:16px;border-top:1px solid var(--line)">District-wide government portal operations, fund flow &amp; MIS reporting.</p></section>
 
-  <section class="panel" id="skills">
-    <h2 class="section-title"><span class="section-icon">⌘</span>Technical Skills &amp; Expertise</h2>
-    <div class="grid2">
-      <article class="item"><h3>ERP &amp; Enterprise Systems</h3><p>Multi-branch ERP, inventory automation, enterprise programming and operational support.</p></article>
-      <article class="item"><h3>Database &amp; Data Systems</h3><p>Database architecture and Neo4j Graph Database specialization.</p></article>
-      <article class="item"><h3>Government E-Governance</h3><p>Public finance platforms, agriculture portals, government workflows and MIS reporting.</p></article>
-      <article class="item"><h3>Process &amp; Quality</h3><p>IDS Capability Belt Methodology — Green Belt and White Belt certification.</p></article>
-    </div>
-  </section>
+<section class="panel" id="certifications"><h2 class="section-title"><span class="section-icon">♧</span>Certifications &amp; Training</h2><div class="grid2">
+<article class="item"><h3>Neo4j Certified Professional</h3><p>Score: <strong>90.8%</strong> • Cert ID: <strong>17200151</strong></p></article>
+<article class="item"><h3>IDS Capability Belt Methodology</h3><p>Green Belt &amp; White Belt Certified (IMC / Sabari)</p></article>
+<article class="item"><h3>PFMS &amp; e-Office Operations</h3><p>RATTC Vyttila, Dept. of Agriculture (Oct 2024)</p></article>
+</div></section>
 
-  <section class="panel">
-    <h2 class="section-title"><span class="section-icon">◎</span>E-Governance &amp; Finance</h2>
-    <div class="taglist">
-      <span class="tag">PFMS</span><span class="tag">SNA-SPARSH</span><span class="tag">BIMS 2.0</span>
-      <span class="tag">e-Office</span><span class="tag">ERMS Portal</span><span class="tag">AgriStack</span>
-      <span class="tag">mKisan</span><span class="tag">DBT Workflows</span>
-    </div>
-    <p class="muted" style="margin-top:18px;padding-top:16px;border-top:1px solid var(--line)">District-wide government portal operations, fund flow &amp; MIS reporting.</p>
-  </section>
+<section class="panel" id="education"><h2 class="section-title"><span class="section-icon">⌂</span>Education</h2>
+<div class="item" style="margin-bottom:14px"><span class="edu-year">2008</span><h3>B.Tech in Computer Science &amp; Engineering</h3><p style="color:var(--teal);font-weight:600">Mahatma Gandhi University, Kottayam</p><p>SNM Institute of Management &amp; Technology (SNM IMT), Maliankara</p></div>
+<div class="item" style="margin-bottom:14px"><span class="edu-year">2002</span><h3>Higher Secondary (XII)</h3><p>Science Stream • First Class (63.22%)</p></div>
+<div class="item"><span class="edu-year">2000</span><h3>SSLC (Class X)</h3><p>Board of Public Examinations • First Class (72.17%)</p></div>
+</section>
 
-  <section class="panel" id="certifications">
-    <h2 class="section-title"><span class="section-icon">♧</span>Certifications &amp; Training</h2>
-    <div class="grid2">
-      <article class="item"><h3>Neo4j Certified Professional</h3><p>Score: <strong>90.8%</strong> • Cert ID: <strong>17200151</strong></p></article>
-      <article class="item"><h3>IDS Capability Belt Methodology</h3><p>Green Belt &amp; White Belt Certified (IMC / Sabari)</p></article>
-      <article class="item"><h3>PFMS &amp; e-Office Operations</h3><p>RATTC Vyttila, Dept. of Agriculture (Oct 2024)</p></article>
-    </div>
-  </section>
-
-  <section class="panel" id="education">
-    <h2 class="section-title"><span class="section-icon">⌂</span>Education</h2>
-    <div class="item" style="margin-bottom:14px">
-      <span class="edu-year">2008</span><h3>B.Tech in Computer Science &amp; Engineering</h3>
-      <p style="color:var(--teal);font-weight:600">Mahatma Gandhi University, Kottayam</p>
-      <p>SNM Institute of Management &amp; Technology (SNM IMT), Maliankara</p>
-    </div>
-    <div class="item" style="margin-bottom:14px"><span class="edu-year">2002</span><h3>Higher Secondary (XII)</h3><p>Science Stream • First Class (63.22%)</p></div>
-    <div class="item"><span class="edu-year">2000</span><h3>SSLC (Class X)</h3><p>Board of Public Examinations • First Class (72.17%)</p></div>
-  </section>
-
-  <section class="panel" id="contact">
-    <h2 class="section-title"><span class="section-icon">▣</span>Personal &amp; Contact Details</h2>
-    <div class="details">
-      <div class="detail-row"><div class="detail-label">Permanent Address</div><div class="detail-value">Thevali House, Methala P.O., Kodungallur, Thrissur – 680669, Kerala, India</div></div>
-      <div class="detail-row"><div class="detail-label">Languages Known</div><div class="detail-value">Malayalam, English, Hindi, Tamil</div></div>
-      <div class="detail-row"><div class="detail-label">Date of Birth</div><div class="detail-value">20/03/1984</div></div>
-      <div class="detail-row"><div class="detail-label">Direct Phone</div><div class="detail-value"><a href="tel:+919746465538">+91 9746465538</a></div></div>
-      <div class="detail-row"><div class="detail-label">Email Address</div><div class="detail-value"><a href="mailto:shaminkumar@gmail.com">shaminkumar@gmail.com</a></div></div>
-    </div>
-    <div class="contact-actions no-print">
-      <button class="btn primary" onclick="downloadVCard()">♙ Download vCard (.vcf)</button>
-      <a class="btn" href="tel:+919746465538">☎ Call Now</a>
-      <a class="btn" href="mailto:shaminkumar@gmail.com">✉ Email</a>
-    </div>
-  </section>
+<section class="panel" id="contact"><h2 class="section-title"><span class="section-icon">▣</span>Personal &amp; Contact Details</h2><div class="details">
+<div class="detail-row"><div class="detail-label">Permanent Address</div><div class="detail-value">Thevali House, Methala P.O., Kodungallur, Thrissur – 680669, Kerala, India</div></div>
+<div class="detail-row"><div class="detail-label">Languages Known</div><div class="detail-value">Malayalam, English, Hindi, Tamil</div></div>
+<div class="detail-row"><div class="detail-label">Date of Birth</div><div class="detail-value">20/03/1984</div></div>
+<div class="detail-row"><div class="detail-label">Direct Phone</div><div class="detail-value"><a href="tel:+919746465538">+91 9746465538</a></div></div>
+<div class="detail-row"><div class="detail-label">Email Address</div><div class="detail-value"><a href="mailto:shaminkumar@gmail.com">shaminkumar@gmail.com</a></div></div>
+</div>
+<div class="contact-actions no-print"><button class="btn primary" onclick="downloadVCard()">♙ Download vCard (.vcf)</button><a class="btn" href="tel:+919746465538">☎ Call Now</a><a class="btn" href="mailto:shaminkumar@gmail.com">✉ Email</a></div>
+</section>
 </main>
 <footer class="footer"><div class="wrap">© 2026 <strong>Shamin Kumar T. S.</strong> — Executive Portfolio &amp; Interactive Resume.<br><a class="backtop" href="#top">Back to top ↑</a></div></footer>
 <script>
-  function previewPhoto(event){
-    const file=event.target.files && event.target.files[0];
-    if(!file)return;
-    const reader=new FileReader();
-    reader.onload=e=>document.getElementById('profilePhoto').src=e.target.result;
-    reader.readAsDataURL(file);
-  }
-  function downloadVCard(){
-    const vcard=[
-      'BEGIN:VCARD','VERSION:3.0','FN:Shamin Kumar T. S.',
-      'TEL;TYPE=CELL:+919746465538','EMAIL:shaminkumar@gmail.com',
-      'ADR;TYPE=HOME:;;Thevali House, Methala P.O.;Kodungallur;Thrissur;680669;India',
-      'NOTE:B.Tech Computer Science and Engineering. Computer Programmer. ERP and Neo4j Graph Database Specialist.',
-      'END:VCARD'
-    ].join('\r\n');
-    const blob=new Blob([vcard],{type:'text/vcard;charset=utf-8'});
-    const url=URL.createObjectURL(blob);
-    const a=document.createElement('a');a.href=url;a.download='Shamin_Kumar_TS.vcf';a.click();
-    URL.revokeObjectURL(url);
-  }
+function downloadVCard(){
+const vcard=['BEGIN:VCARD','VERSION:3.0','FN:Shamin Kumar T. S.','TEL;TYPE=CELL:+919746465538','EMAIL:shaminkumar@gmail.com','ADR;TYPE=HOME:;;Thevali House, Methala P.O.;Kodungallur;Thrissur;680669;India','NOTE:B.Tech Computer Science and Engineering. Computer Programmer. ERP and Neo4j Graph Database Specialist.','END:VCARD'].join('\r\n');
+const blob=new Blob([vcard],{type:'text/vcard;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='Shamin_Kumar_TS.vcf';a.click();URL.revokeObjectURL(url);
+}
 </script>
-</body>
-</html>
+</body></html>
